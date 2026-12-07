@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Semantic Network Protocol: una proposta per collegare peer autonomi con routing semantico distribuito, senza un server centrale.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f5f9ff">
+  <link rel="canonical" href="https://snp.chillsharp.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Semantic Network Protocol">
+  <meta property="og:title" content="SNP — Una rete che trova la strada">
+  <meta property="og:description" content="Peer autonomi, relay interconnessi e routing semantico distribuito.">
+  <meta property="og:url" content="https://snp.chillsharp.dev/">
+  <meta name="twitter:card" content="summary">
+  <title>Semantic Network Protocol — Una rete che trova la strada</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Semantic Network Protocol","url":"https://snp.chillsharp.dev/","inLanguage":"it","description":"Proposta architetturale per una rete P2P con routing semantico distribuito."}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <header class="site-header">
+    <a class="brand" href="#inizio" aria-label="Semantic Network Protocol, inizio">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>SNP<small>Semantic Network Protocol</small></span>
+    </a>
+    <nav aria-label="Navigazione principale">
+      <a href="#architettura">Architettura</a>
+      <a href="#routing">Routing</a>
+      <a href="#sviluppo">Sviluppo</a>
+    </nav>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero" id="inizio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Proposta architetturale · Dicembre 2026</p>
+        <h1>Una rete che trova <em>la strada.</em></h1>
+        <p class="hero-lede">Collega peer indipendenti attraverso relay interconnessi. Le richieste raggiungono i nodi più pertinenti grazie a indici semantici sintetici, non a un broadcast indiscriminato.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#architettura">Esplora l’architettura <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#sviluppo">Dal prototipo alla rete <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="network-art" role="img" aria-label="Schema illustrativo: peer collegati a una rete di relay distribuiti">
+        <svg viewBox="0 0 520 360" aria-hidden="true">
+          <g class="links">
+            <path d="M75 76 191 119M74 282l117-47M191 119l132-28M191 119l-5 116M191 119l135 119M186 235l137-147M186 235l140 3M323 91l106 54M323 91l3 147M326 238l103-93M326 238l-26 80M429 145l-12 139"/>
+            <path d="M75 76 323 91M74 282l252-44M186 235l231 49" class="faint"/>
+          </g>
+          <g class="peers">
+            <circle cx="75" cy="76" r="13"/><circle cx="74" cy="282" r="13"/><circle cx="417" cy="284" r="13"/>
+          </g>
+          <g class="relays">
+            <circle cx="191" cy="119" r="18"/><circle cx="186" cy="235" r="18"/><circle cx="323" cy="91" r="18"/><circle cx="326" cy="238" r="18"/><circle cx="429" cy="145" r="18"/>
+          </g>
+          <g class="labels">
+            <text x="44" y="52">PEER</text><text x="43" y="316">PEER</text><text x="393" y="321">PEER</text>
+            <text x="153" y="94">RELAY</text><text x="149" y="273">RELAY</text><text x="294" y="61">RELAY</text><text x="291" y="276">RELAY</text><text x="438" y="115">RELAY</text>
+          </g>
+        </svg>
+        <p class="art-caption"><span></span> Rete distribuita · schema concettuale</p>
+      </div>
+      <div class="hero-footnote"><span>01</span> Protocollo applicativo sopra TCP o UDP: il trasporto resta una scelta indipendente.</div>
+    </section>
+
+    <section class="intro-section section-wrap">
+      <div class="section-label"><span>01</span><span>Il principio</span></div>
+      <div class="intro-content">
+        <h2>La ricerca resta ai peer.<br><em>La rete instrada.</em></h2>
+        <p>SNP separa il lavoro sui contenuti dal trasporto dei messaggi. Ogni peer gestisce i propri archivi e svolge le ricerche localmente; i relay collegano i nodi e scelgono dove inoltrare le richieste.</p>
+        <div class="principle-strip">
+          <div><strong>Nessun server centrale</strong><span>La rete cresce aggiungendo peer e relay autonomi.</span></div>
+          <div><strong>Nessuna ricerca nei relay</strong><span>I relay instradano i messaggi, non analizzano documenti.</span></div>
+          <div><strong>Meno traffico inutile</strong><span>Gli indici sintetici aiutano a selezionare i rami pertinenti.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="architecture section-wrap" id="architettura">
+      <div class="section-heading">
+        <div class="section-label"><span>02</span><span>Architettura</span></div>
+        <div><h2>Due ruoli.<br><em>Una rete aperta.</em></h2><p>Ogni componente ha responsabilità distinte, così gli archivi restano sotto il controllo di chi li gestisce.</p></div>
+      </div>
+      <div class="role-grid">
+        <article class="role-card peer-card">
+          <div class="role-top"><span class="role-icon" aria-hidden="true">P</span><span class="role-tag">Ricerca e contenuti</span></div>
+          <h3>Peer Node</h3>
+          <p>Il nodo applicativo conserva gli archivi e risponde alle richieste. Può agire sia da richiedente sia da fornitore di informazioni.</p>
+          <ul>
+            <li>Prepara chunk ed embedding in locale.</li>
+            <li>Mantiene gli indici semantici dei propri contenuti.</li>
+            <li>Pubblica annunci sintetici e svolge la ricerca locale.</li>
+            <li>Decide quali risultati condividere.</li>
+          </ul>
+        </article>
+        <article class="role-card relay-card">
+          <div class="role-top"><span class="role-icon" aria-hidden="true">R</span><span class="role-tag">Comunicazione e routing</span></div>
+          <h3>Relay Node</h3>
+          <p>I relay formano un overlay a grafo: collegano peer e relay vicini e instradano le richieste attraverso la rete.</p>
+          <ul>
+            <li>Gestiscono connessioni, deduplicazione e timeout.</li>
+            <li>Usano annunci semantici per selezionare i rami.</li>
+            <li>Raccolgono e inoltrano le risposte al mittente.</li>
+            <li>Non generano embedding né conservano gli archivi.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="routing-section" id="routing">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div class="section-label"><span>03</span><span>Instradamento semantico</span></div>
+          <div><h2>Dal significato<br>al <em>ramo giusto.</em></h2><p>Le richieste viaggiano nella rete usando indizi compatti sugli argomenti trattati, mentre il confronto puntuale con i documenti avviene solo sul peer.</p></div>
+        </div>
+        <ol class="flow">
+          <li><span class="flow-number">01</span><h3>Prepara</h3><p>Il peer suddivide i documenti in chunk e genera embedding nell’archivio locale.</p></li>
+          <li><span class="flow-number">02</span><h3>Annuncia</h3><p>Cluster e centroidi descrivono in forma sintetica gli argomenti disponibili.</p></li>
+          <li><span class="flow-number">03</span><h3>Instrada</h3><p>I relay confrontano gli annunci con la richiesta e inoltrano verso i rami più promettenti.</p></li>
+          <li><span class="flow-number">04</span><h3>Risponde</h3><p>I peer cercano localmente; i relay riportano i risultati lungo il percorso inverso.</p></li>
+        </ol>
+        <aside class="routing-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>Un indice compatto non è un indice neutro.</strong> Gli annunci possono rivelare gli argomenti degli archivi. La progettazione dovrà calibrare granularità, accesso e aggiornamenti, tenendo conto dei metadati esposti.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="development section-wrap" id="sviluppo">
+      <div class="section-heading">
+        <div class="section-label"><span>04</span><span>Percorso proposto</span></div>
+        <div><h2>Validare ogni livello,<br><em>un passo alla volta.</em></h2><p>Una sequenza di prototipi permette di misurare qualità della ricerca, recall del routing e affidabilità prima di aumentare la scala.</p></div>
+      </div>
+      <div class="roadmap">
+        <article><span>FASE 01</span><h3>Ricerca locale</h3><p>Documenti, embedding, indice e risultati pertinenti su un singolo peer.</p></article>
+        <article><span>FASE 02</span><h3>Relay singolo</h3><p>Richieste, risposte, identificativi, timeout e deduplicazione.</p></article>
+        <article><span>FASE 03</span><h3>Rete di relay</h3><p>Connessioni tra relay, propagazione controllata e percorso inverso.</p></article>
+        <article><span>FASE 04+</span><h3>Routing e affidabilità</h3><p>Annunci semantici, indici gerarchici, sicurezza e benchmark.</p></article>
+      </div>
+      <div class="closing">
+        <p class="eyebrow">Semantic Network Protocol</p>
+        <h2>Una rete decentralizzata.<br><em>Richieste più mirate.</em></h2>
+        <p>SNP è una proposta architetturale: trasporto, soglie e strategie di propagazione andranno verificati con prototipi e misurazioni.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#inizio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SNP<small>Semantic Network Protocol</small></span></a>
+    <p>Proposta architetturale · Dicembre 2026</p>
+    <a href="https://chillsharp.dev/">chillsharp.dev <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

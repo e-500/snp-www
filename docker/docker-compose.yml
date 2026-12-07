@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: chillsharp/snp-www:latest
+    container_name: snp-www
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.snp-static.rule=Host(`snp.chillsharp.dev`)"
+      - "traefik.http.routers.snp-static.entrypoints=websecure"
+      - "traefik.http.routers.snp-static.tls=true"
+      - "traefik.http.routers.snp-static.tls.certresolver=letsencrypt"
+      - "traefik.http.services.snp-static.loadbalancer.server.port=80"
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    name: traefik-net
+    external: true
