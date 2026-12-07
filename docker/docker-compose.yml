@@ -1,3 +1,5 @@
+name: snp-www
+
 services:
   web:
     build:
