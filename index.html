@@ -3,155 +3,286 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Semantic Network Protocol: una proposta per collegare peer autonomi con routing semantico distribuito, senza un server centrale.">
+  <title>Semantic Network Protocol · Una sola ricerca tra fonti indipendenti</title>
+  <meta name="description" content="Scopri come SNP indirizza una domanda verso raccolte indipendenti, restituisce i risultati e adatta i percorsi della rete. Esplora la demo e le prestazioni misurate.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f5f9ff">
+  <meta name="theme-color" content="#041427">
   <link rel="canonical" href="https://snp.chillsharp.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Semantic Network Protocol">
-  <meta property="og:title" content="SNP — Una rete che trova la strada">
-  <meta property="og:description" content="Peer autonomi, relay interconnessi e routing semantico distribuito.">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Semantic Network Protocol">
+  <meta property="og:description" content="Una sola ricerca tra fonti indipendenti. Esplora la rete di ricerca semantica.">
   <meta property="og:url" content="https://snp.chillsharp.dev/">
-  <meta name="twitter:card" content="summary">
-  <title>Semantic Network Protocol — Una rete che trova la strada</title>
+  <meta property="og:image" content="https://snp.chillsharp.dev/assets/costa.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/costa.webp" as="image">
   <link rel="stylesheet" href="assets/site.css">
-  <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebSite","name":"Semantic Network Protocol","url":"https://snp.chillsharp.dev/","inLanguage":"it","description":"Proposta architetturale per una rete P2P con routing semantico distribuito."}
-  </script>
+  <script defer src="assets/site.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-  <header class="site-header">
-    <a class="brand" href="#inizio" aria-label="Semantic Network Protocol, inizio">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>SNP<small>Semantic Network Protocol</small></span>
-    </a>
-    <nav aria-label="Navigazione principale">
-      <a href="#architettura">Architettura</a>
-      <a href="#routing">Routing</a>
-      <a href="#sviluppo">Sviluppo</a>
-    </nav>
+<body id="inizio">
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#inizio" aria-label="SNP, inizio"><img src="assets/mark.svg" width="38" height="38" alt="">SNP</a>
+      <nav id="menu" aria-label="Navigazione principale">
+        <a href="#ricerca">Come funziona</a>
+        <a href="#rete">Rete</a>
+        <a href="#prestazioni">Prestazioni</a>
+        <a href="#archival-web">Applicazioni</a>
+        <a href="#tecnologia">Tecnologia</a>
+      </nav>
+      <a class="button outline external" href="https://snp-demo.chillsharp.dev/">Apri la demo</a>
+      <button class="toggle" type="button" aria-controls="menu" aria-label="Menu" aria-expanded="false" hidden><span></span></button>
+    </div>
   </header>
-
   <main id="contenuto">
-    <section class="hero" id="inizio">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Proposta architetturale · Dicembre 2026</p>
-        <h1>Una rete che trova <em>la strada.</em></h1>
-        <p class="hero-lede">Collega peer indipendenti attraverso relay interconnessi. Le richieste raggiungono i nodi più pertinenti grazie a indici semantici sintetici, non a un broadcast indiscriminato.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#architettura">Esplora l’architettura <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#sviluppo">Dal prototipo alla rete <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="network-art" role="img" aria-label="Schema illustrativo: peer collegati a una rete di relay distribuiti">
-        <svg viewBox="0 0 520 360" aria-hidden="true">
-          <g class="links">
-            <path d="M75 76 191 119M74 282l117-47M191 119l132-28M191 119l-5 116M191 119l135 119M186 235l137-147M186 235l140 3M323 91l106 54M323 91l3 147M326 238l103-93M326 238l-26 80M429 145l-12 139"/>
-            <path d="M75 76 323 91M74 282l252-44M186 235l231 49" class="faint"/>
-          </g>
-          <g class="peers">
-            <circle cx="75" cy="76" r="13"/><circle cx="74" cy="282" r="13"/><circle cx="417" cy="284" r="13"/>
-          </g>
-          <g class="relays">
-            <circle cx="191" cy="119" r="18"/><circle cx="186" cy="235" r="18"/><circle cx="323" cy="91" r="18"/><circle cx="326" cy="238" r="18"/><circle cx="429" cy="145" r="18"/>
-          </g>
-          <g class="labels">
-            <text x="44" y="52">PEER</text><text x="43" y="316">PEER</text><text x="393" y="321">PEER</text>
-            <text x="153" y="94">RELAY</text><text x="149" y="273">RELAY</text><text x="294" y="61">RELAY</text><text x="291" y="276">RELAY</text><text x="438" y="115">RELAY</text>
-          </g>
-        </svg>
-        <p class="art-caption"><span></span> Rete distribuita · schema concettuale</p>
-      </div>
-      <div class="hero-footnote"><span>01</span> Protocollo applicativo sopra TCP o UDP: il trasporto resta una scelta indipendente.</div>
-    </section>
-
-    <section class="intro-section section-wrap">
-      <div class="section-label"><span>01</span><span>Il principio</span></div>
-      <div class="intro-content">
-        <h2>La ricerca resta ai peer.<br><em>La rete instrada.</em></h2>
-        <p>SNP separa il lavoro sui contenuti dal trasporto dei messaggi. Ogni peer gestisce i propri archivi e svolge le ricerche localmente; i relay collegano i nodi e scelgono dove inoltrare le richieste.</p>
-        <div class="principle-strip">
-          <div><strong>Nessun server centrale</strong><span>La rete cresce aggiungendo peer e relay autonomi.</span></div>
-          <div><strong>Nessuna ricerca nei relay</strong><span>I relay instradano i messaggi, non analizzano documenti.</span></div>
-          <div><strong>Meno traffico inutile</strong><span>Gli indici sintetici aiutano a selezionare i rami pertinenti.</span></div>
+    <section class="hero">
+      <div class="wrap">
+        <p class="label">Semantic Network Protocol</p>
+        <h1>Una sola ricerca<br>tra fonti<br><em>indipendenti.</em></h1>
+        <p class="lead">SNP indirizza la tua domanda verso le raccolte più pertinenti. Ogni organizzazione conserva i propri documenti e decide quali risultati condividere.</p>
+        <div class="actions">
+          <a class="button primary external" href="https://snp-demo.chillsharp.dev/">Segui una ricerca</a>
+          <a class="down" href="#prestazioni">Guarda le prestazioni</a>
         </div>
       </div>
     </section>
 
-    <section class="architecture section-wrap" id="architettura">
-      <div class="section-heading">
-        <div class="section-label"><span>02</span><span>Architettura</span></div>
-        <div><h2>Due ruoli.<br><em>Una rete aperta.</em></h2><p>Ogni componente ha responsabilità distinte, così gli archivi restano sotto il controllo di chi li gestisce.</p></div>
+    <section class="wrap section" id="ricerca">
+      <div class="split intro" id="architettura">
+        <div>
+          <p class="label">Come funziona</p>
+          <h2>Come viaggia<br>una domanda</h2>
+        </div>
+        <div class="question">
+          <h3>«Come è cambiata questa costa negli ultimi cinquant’anni?»</h3>
+          <p>Un’università conserva le misure delle maree, un ente territoriale custodisce le relazioni sui lavori portuali e un laboratorio studia l’erosione delle spiagge. Con SNP puoi interrogare le tre raccolte insieme, anche se usano parole diverse.</p>
+        </div>
       </div>
-      <div class="role-grid">
-        <article class="role-card peer-card">
-          <div class="role-top"><span class="role-icon" aria-hidden="true">P</span><span class="role-tag">Ricerca e contenuti</span></div>
-          <h3>Peer Node</h3>
-          <p>Il nodo applicativo conserva gli archivi e risponde alle richieste. Può agire sia da richiedente sia da fornitore di informazioni.</p>
-          <ul>
-            <li>Prepara chunk ed embedding in locale.</li>
-            <li>Mantiene gli indici semantici dei propri contenuti.</li>
-            <li>Pubblica annunci sintetici e svolge la ricerca locale.</li>
-            <li>Decide quali risultati condividere.</li>
-          </ul>
+      <div class="steps">
+        <article>
+          <svg class="symbol" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="9" rx="14" ry="5"/><path d="M6 9v21c0 7 28 7 28 0V9M6 19c0 7 28 7 28 0"/></svg>
+          <h3>Le fonti si presentano</h3>
+          <p>Ogni sorgente prepara un indice locale dei documenti selezionati. Pubblica un profilo sintetico dei temi che tratta e lo aggiorna quando cambia la raccolta.</p>
         </article>
-        <article class="role-card relay-card">
-          <div class="role-top"><span class="role-icon" aria-hidden="true">R</span><span class="role-tag">Comunicazione e routing</span></div>
-          <h3>Relay Node</h3>
-          <p>I relay formano un overlay a grafo: collegano peer e relay vicini e instradano le richieste attraverso la rete.</p>
-          <ul>
-            <li>Gestiscono connessioni, deduplicazione e timeout.</li>
-            <li>Usano annunci semantici per selezionare i rami.</li>
-            <li>Raccolgono e inoltrano le risposte al mittente.</li>
-            <li>Non generano embedding né conservano gli archivi.</li>
-          </ul>
+        <article>
+          <svg class="symbol" viewBox="0 0 40 40" aria-hidden="true"><circle cx="7" cy="20" r="4"/><circle cx="31" cy="8" r="4"/><circle cx="31" cy="32" r="4"/><path d="M11 20h6q4 0 4-5v-2q0-5 6-5M17 20q4 0 4 5v2q0 5 6 5"/></svg>
+          <h3>Il significato guida la ricerca</h3>
+          <p>Un modello di embedding trasforma la domanda in un vettore. Confrontandolo con i profili, la rete può collegare «erosione delle spiagge» ad «arretramento della linea di riva».</p>
+        </article>
+        <article>
+          <svg class="symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="m3 13 17-9 17 9-17 9zM3 20l17 9 17-9M3 27l17 9 17-9"/></svg>
+          <h3>Le risposte arrivano in parallelo</h3>
+          <p>Ogni sorgente interroga il proprio indice. Puoi leggere i primi riferimenti mentre le altre stanno cercando, poi restringere la domanda a una raccolta o escludere quelle già esaminate.</p>
         </article>
       </div>
     </section>
 
-    <section class="routing-section" id="routing">
-      <div class="section-wrap">
-        <div class="section-heading">
-          <div class="section-label"><span>03</span><span>Instradamento semantico</span></div>
-          <div><h2>Dal significato<br>al <em>ramo giusto.</em></h2><p>Le richieste viaggiano nella rete usando indizi compatti sugli argomenti trattati, mentre il confronto puntuale con i documenti avviene solo sul peer.</p></div>
+    <section id="rete" class="tint">
+      <div class="wrap section split" id="routing">
+        <div>
+          <p class="label">La rete</p>
+          <h2>Una rete che cambia con le ricerche</h2>
+          <p>I relay sono i nodi che collegano le sorgenti. Si scambiano profili e informazioni sui percorsi disponibili per indirizzare la richiesta lungo i collegamenti autorizzati.</p>
+          <a class="text-link external" href="https://snp-demo.chillsharp.dev/">Esplora la rete nella demo</a>
         </div>
-        <ol class="flow">
-          <li><span class="flow-number">01</span><h3>Prepara</h3><p>Il peer suddivide i documenti in chunk e genera embedding nell’archivio locale.</p></li>
-          <li><span class="flow-number">02</span><h3>Annuncia</h3><p>Cluster e centroidi descrivono in forma sintetica gli argomenti disponibili.</p></li>
-          <li><span class="flow-number">03</span><h3>Instrada</h3><p>I relay confrontano gli annunci con la richiesta e inoltrano verso i rami più promettenti.</p></li>
-          <li><span class="flow-number">04</span><h3>Risponde</h3><p>I peer cercano localmente; i relay riportano i risultati lungo il percorso inverso.</p></li>
-        </ol>
-        <aside class="routing-note">
-          <span class="note-icon" aria-hidden="true">i</span>
-          <p><strong>Un indice compatto non è un indice neutro.</strong> Gli annunci possono rivelare gli argomenti degli archivi. La progettazione dovrà calibrare granularità, accesso e aggiornamenti, tenendo conto dei metadati esposti.</p>
-        </aside>
+        <div class="features">
+          <article>
+            <h3>Un percorso comune</h3>
+            <p>Se due sorgenti si trovano nella stessa zona della rete, la richiesta percorre una sola volta il tratto comune e si divide vicino alla destinazione. Le risposte seguono il percorso inverso.</p>
+          </article>
+          <article>
+            <h3>Collegamenti più diretti</h3>
+            <p>Quando due zone si scambiano spesso richieste, i relay possono aprire e verificare un percorso più breve prima di ritirare quello precedente. Nello scenario a sei relay, bastano due relay per raggiungere le stesse sorgenti che prima ne richiedevano tre.</p>
+          </article>
+          <article>
+            <h3>Una seconda via di accesso</h3>
+            <p>Se un collegamento si interrompe, una sorgente con due accessi può continuare a rispondere attraverso il secondo. Una sorgente isolata torna raggiungibile quando si riconnette e pubblica il proprio profilo.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="development section-wrap" id="sviluppo">
-      <div class="section-heading">
-        <div class="section-label"><span>04</span><span>Percorso proposto</span></div>
-        <div><h2>Validare ogni livello,<br><em>un passo alla volta.</em></h2><p>Una sequenza di prototipi permette di misurare qualità della ricerca, recall del routing e affidabilità prima di aumentare la scala.</p></div>
+    <section class="dark" id="prestazioni">
+      <div class="wrap section">
+        <p class="label">Prestazioni misurate</p>
+        <h2>La rete alla prova con 200 sorgenti</h2>
+        <p class="context">In un minuto a pieno carico, 100 client hanno avviato 12 ricerche ciascuno, attraverso 100 relay. Il test locale ha usato connessioni TCP protette da TLS e un filtro lessicale.</p>
+        <div class="metrics">
+          <div><strong>1.200</strong>ricerche in 60 secondi</div>
+          <div><strong>20</strong>ricerche avviate al secondo</div>
+          <div><strong>3.990</strong>risultati restituiti</div>
+          <div><strong>0</strong>errori a pieno carico</div>
+        </div>
+        <div class="results">
+          <div class="stack" aria-hidden="true"></div>
+          <div class="key"><span>950 con risultati</span><span>250 senza risultati</span></div>
+        </div>
+        <div class="split panel">
+          <div>
+            <h3>Quanto dura una ricerca?</h3>
+            <p>Il primo risultato può arrivare in poche centinaia di millisecondi. Nella prova, 146 ricerche su 1.200 hanno restituito il massimo previsto di otto risultati entro 300 millisecondi.</p>
+            <p><b>La metà delle ricerche si è conclusa entro 2,09 secondi. Il 95% entro 2,93 secondi.</b></p>
+            <p>Il test ha misurato l’intera attesa del client. L’arrivo del primo risultato non è stato registrato separatamente.</p>
+          </div>
+          <figure>
+            <figcaption>Ricerche per durata <small>Intervalli di 100 ms</small></figcaption>
+            <div class="histogram" role="img" aria-label="Distribuzione delle durate. Il picco è di 370 ricerche tra 2 e 2,1 secondi. Mediana 2,09 secondi. 95° percentile 2,93 secondi.">
+              <div class="bars">
+                <span style="--count:59" title="0–100 ms · 59 ricerche"></span>
+                <span style="--count:50" title="100–200 ms · 50 ricerche"></span>
+                <span style="--count:37" title="200–300 ms · 37 ricerche"></span>
+                <span style="--count:13" title="300–400 ms · 13 ricerche"></span>
+                <span style="--count:7" title="400–500 ms · 7 ricerche"></span>
+                <span style="--count:10" title="500–600 ms · 10 ricerche"></span>
+                <span style="--count:10" title="600–700 ms · 10 ricerche"></span>
+                <span style="--count:9" title="700–800 ms · 9 ricerche"></span>
+                <span style="--count:11" title="800–900 ms · 11 ricerche"></span>
+                <span style="--count:15" title="900–1000 ms · 15 ricerche"></span>
+                <span style="--count:7" title="1000–1100 ms · 7 ricerche"></span>
+                <span style="--count:6" title="1100–1200 ms · 6 ricerche"></span>
+                <span style="--count:8" title="1200–1300 ms · 8 ricerche"></span>
+                <span style="--count:2" title="1300–1400 ms · 2 ricerche"></span>
+                <span style="--count:2" title="1400–1500 ms · 2 ricerche"></span>
+                <span style="--count:0" title="1500–1600 ms · 0 ricerche"></span>
+                <span style="--count:1" title="1600–1700 ms · 1 ricerche"></span>
+                <span style="--count:3" title="1700–1800 ms · 3 ricerche"></span>
+                <span style="--count:2" title="1800–1900 ms · 2 ricerche"></span>
+                <span style="--count:1" title="1900–2000 ms · 1 ricerche"></span>
+                <span style="--count:370" title="2000–2100 ms · 370 ricerche"></span>
+                <span style="--count:143" title="2100–2200 ms · 143 ricerche"></span>
+                <span style="--count:87" title="2200–2300 ms · 87 ricerche"></span>
+                <span style="--count:67" title="2300–2400 ms · 67 ricerche"></span>
+                <span style="--count:74" title="2400–2500 ms · 74 ricerche"></span>
+                <span style="--count:54" title="2500–2600 ms · 54 ricerche"></span>
+                <span style="--count:37" title="2600–2700 ms · 37 ricerche"></span>
+                <span style="--count:26" title="2700–2800 ms · 26 ricerche"></span>
+                <span style="--count:16" title="2800–2900 ms · 16 ricerche"></span>
+                <span style="--count:37" title="2900–3000 ms · 37 ricerche"></span>
+                <span style="--count:9" title="3000–3100 ms · 9 ricerche"></span>
+                <span style="--count:9" title="3100–3200 ms · 9 ricerche"></span>
+                <span style="--count:16" title="3200–3300 ms · 16 ricerche"></span>
+                <span style="--count:1" title="3300–3400 ms · 1 ricerche"></span>
+                <span style="--count:0" title="3400–3500 ms · 0 ricerche"></span>
+                <span style="--count:0" title="3500–3600 ms · 0 ricerche"></span>
+                <span style="--count:1" title="3600–3700 ms · 1 ricerche"></span>
+              </div>
+              <div class="marker median">50% · 2,09 s</div>
+              <div class="marker p95">95% · 2,93 s</div>
+              <div class="axis"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
+            </div>
+          </figure>
+        </div>
+        <div class="split panel">
+          <div>
+            <h3>Come cambiano i collegamenti?</h3>
+            <p>Alla fine della prova i relay conservavano i <b>200 collegamenti iniziali</b>. A questi si aggiungevano <b>71 collegamenti dinamici</b> confermati da entrambi gli estremi. Ogni relay aveva al massimo sei vicini.</p>
+            <p>Solo tre dei collegamenti dinamici erano presenti anche all’inizio del carico. Gli altri 68 sono comparsi tra le due osservazioni.</p>
+            <div class="modes" role="group" aria-label="Vista della rete" hidden>
+              <button type="button" data-mode="before" aria-pressed="false">Inizio</button>
+              <button type="button" data-mode="after" aria-pressed="false">Fine</button>
+              <button type="button" data-mode="both" aria-pressed="true">Confronto</button>
+            </div>
+          </div>
+          <figure id="topology" hidden>
+            <figcaption>Rete di 100 relay <small id="phase" aria-live="polite"></small></figcaption>
+            <canvas width="820" height="580" role="img" aria-label="Collegamenti confermati fra i 100 relay all’inizio e alla fine del carico. Conteggi nella legenda e in tabella."></canvas>
+            <div class="legend">
+              <span class="base">200 iniziali</span><span class="kept">3 persistenti</span>
+              <span class="removed">73 solo all’inizio</span><span class="added">68 solo alla fine</span>
+            </div>
+          </figure>
+        </div>
+        <div class="panel recovery">
+          <h3>Il ritorno di una sorgente</h3>
+          <p>Dopo la fase a pieno carico, la prova è proseguita a ritmo ridotto. Una sorgente ha ripreso a rispondere <b>2,49 secondi dopo l’inizio del riavvio del relay</b>.</p>
+          <ol><li>Arresto del relay</li><li>Interruzione verificata</li><li>Inizio del riavvio</li><li>Prima risposta <b>+2,49 s</b></li></ol>
+        </div>
+        <details>
+          <summary>Dati e condizioni della prova</summary>
+          <p>Il carico osservato descrive una singola esecuzione locale. Per stimare la capacità massima occorrono prove a intensità crescenti. Le latenze tra sedi distanti dipendono anche dalle connessioni utilizzate.</p>
+          <p>In questa prova la rappresentazione vettoriale era lessicale. Il filtro richiedeva almeno una parola intera della domanda nel passaggio restituito. Una verifica indipendente ha confermato la corrispondenza in tutti i 3.990 risultati. La valutazione della qualità semantica richiede giudizi di pertinenza sui passaggi.</p>
+          <table>
+            <caption>Misure del prototipo · dynamic-exact-23</caption>
+            <tbody>
+              <tr><th scope="row">Relay / sorgenti / client</th><td>100 / 200 / 100</td></tr>
+              <tr><th scope="row">Ricerche in 60 secondi</th><td>1.200</td></tr>
+              <tr><th scope="row">Con risultati / senza risultati / errori</th><td>950 / 250 / 0</td></tr>
+              <tr><th scope="row">Passaggi restituiti</th><td>3.990</td></tr>
+              <tr><th scope="row">Ricerche con otto risposte entro 300 ms</th><td>146</td></tr>
+              <tr><th scope="row">Mediana / 95° percentile</th><td>2,09 s / 2,93 s</td></tr>
+              <tr><th scope="row">Collegamenti di base</th><td>200</td></tr>
+              <tr><th scope="row">Dinamici a inizio / fine carico</th><td>76 / 71</td></tr>
+              <tr><th scope="row">Presenti in entrambe le osservazioni</th><td>3 dinamici</td></tr>
+              <tr><th scope="row">Risposta dopo il riavvio</th><td>2,49 s</td></tr>
+            </tbody>
+          </table>
+        </details>
       </div>
-      <div class="roadmap">
-        <article><span>FASE 01</span><h3>Ricerca locale</h3><p>Documenti, embedding, indice e risultati pertinenti su un singolo peer.</p></article>
-        <article><span>FASE 02</span><h3>Relay singolo</h3><p>Richieste, risposte, identificativi, timeout e deduplicazione.</p></article>
-        <article><span>FASE 03</span><h3>Rete di relay</h3><p>Connessioni tra relay, propagazione controllata e percorso inverso.</p></article>
-        <article><span>FASE 04+</span><h3>Routing e affidabilità</h3><p>Annunci semantici, indici gerarchici, sicurezza e benchmark.</p></article>
+    </section>
+
+    <section id="archival-web" class="wrap section split application">
+      <img src="assets/teatro.webp" alt="Fotografia di un teatro su lettere e disegni di archivio" loading="lazy" width="1100" height="825">
+      <div>
+        <p class="label">Applicazioni · Archival Web</p>
+        <h2>Chi ha finanziato il restauro di un teatro?</h2>
+        <p>Una storica potrebbe trovare la delibera di spesa in un archivio comunale, le lettere dell’architetto presso una fondazione e il diario di un mecenate in biblioteca.</p>
+        <p>Archival Web usa SNP per cercare tra questi archivi. Il Comune può condividere un estratto della delibera e la fondazione il solo riferimento alle lettere. La storica può poi chiedere di consultare gli originali secondo le procedure della fondazione.</p>
+        <div class="actions">
+          <a class="text-link external" href="https://archival-web.chillsharp.dev/#funzionamento">Esplora Archival Web</a>
+          <a class="text-link" href="#ricerca">Come funziona SNP</a>
+        </div>
       </div>
-      <div class="closing">
-        <p class="eyebrow">Semantic Network Protocol</p>
-        <h2>Una rete decentralizzata.<br><em>Richieste più mirate.</em></h2>
-        <p>SNP è una proposta architetturale: trasporto, soglie e strategie di propagazione andranno verificati con prototipi e misurazioni.</p>
+    </section>
+    <section class="tint" id="tecnologia">
+      <div class="wrap section split" id="sviluppo">
+        <div>
+          <p class="label">Tecnologia</p>
+          <h2>Dentro il protocollo</h2>
+          <p>Ogni organizzazione può affiancare un nodo SNP ai sistemi che già utilizza. Sceglie le raccolte da indicizzare e stabilisce quali nodi possono ricevere riferimenti o estratti.</p>
+        </div>
+        <div>
+          <details>
+            <summary>Autonomia e controllo delle informazioni</summary>
+            <p>Il prototipo verifica l’identità dei nodi attraverso certificati e supporta l’ammissione su invito. Le connessioni sono cifrate tra nodi adiacenti. I relay elaborano profili, richieste e risposte in transito.</p>
+            <p>Un profilo può rivelare gli argomenti di una raccolta. Anche un titolo o un nome di file può contenere informazioni riservate. La scelta di cosa condividere riguarda quindi sia i documenti sia le informazioni che accompagnano i risultati.</p>
+          </details>
+          <details>
+            <summary>Per chi gestisce la rete</summary>
+            <p>Il prototipo usa TCP con autenticazione reciproca TLS e messaggi Protobuf. La sorgente apre una connessione in uscita verso il relay. Se la sessione si interrompe, ritenta la connessione e ripubblica il profilo.</p>
+            <p>Gli operatori possono seguire una richiesta attraverso i relay usando un identificativo comune, confrontare i collegamenti attivi in momenti diversi e distinguere il ripristino di un percorso dal ritorno effettivo dei risultati.</p>
+          </details>
+          <details>
+            <summary>Per chi lavora con i dati</summary>
+            <p>La sorgente raggruppa i passaggi affini e descrive ciascun gruppo con un centro, il centroide, e un raggio che ne rappresenta l’estensione. Anche un tema poco frequente può essere rappresentato nel profilo.</p>
+            <p>Il relay usa centro e raggio per valutare se il gruppo possa contenere un passaggio vicino alla domanda. Se il profilo di una sorgente nota è incompleto, la mantiene tra le candidate. Domanda e indice devono condividere uno spazio di embedding compatibile.</p>
+            <p>Per verificare l’instradamento si confrontano le sorgenti raggiunte con quelle che avrebbero restituito risultati interrogandole tutte a parità di accessi. Per valutare l’utilità delle risposte si esaminano i singoli passaggi, con particolare attenzione ai temi rari.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="prototipo" class="dark">
+      <div class="wrap section split">
+        <div>
+          <p class="label">Prova SNP</p>
+          <h2>Esplora il prototipo</h2>
+        </div>
+        <div>
+          <p>La demo mostra come cambia la rete quando entrano nuove sorgenti o si interrompe un collegamento. Il motore in C++ supporta la ricerca da riga di comando e l’integrazione tramite API C e librerie per Python e C#.</p>
+          <a class="button primary external" href="https://snp-demo.chillsharp.dev/">Apri la demo</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand" href="#inizio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>SNP<small>Semantic Network Protocol</small></span></a>
-    <p>Proposta architetturale · Dicembre 2026</p>
-    <a href="https://chillsharp.dev/">chillsharp.dev <span aria-hidden="true">↗</span></a>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#inizio" aria-label="SNP, inizio"><img src="assets/mark.svg" width="38" height="38" alt="">SNP</a>
+      <span>Semantic Network Protocol</span>
+      <a href="https://chillsharp.dev/">chillsharp.dev</a>
+      <a href="#inizio">Torna in alto ↑</a>
+    </div>
   </footer>
 </body>
 </html>
